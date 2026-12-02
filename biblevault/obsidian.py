@@ -77,6 +77,12 @@ body {{
 
 /* Versnummern in Kapiteln etwas dezenter */
 .bible-chapter p > strong:first-child {{ color: var(--text-faint); font-size: 0.8em; }}
+
+/* Steuer-Kommentare (<!-- bv:begin … -->) im Live-Preview ausblenden.
+   Steht der Cursor in der Zeile, wird sie wieder angezeigt (zum Bearbeiten). */
+.markdown-source-view.is-live-preview .cm-line:not(.cm-active):has(> .cm-comment):not(:has(> :not(.cm-comment))) {{
+  display: none;
+}}
 """
 
 
