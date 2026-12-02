@@ -32,7 +32,11 @@ def table(lines: list[str]) -> str:
 
 
 def block(name: str, content: str) -> str:
-    return f"<!-- bv:begin {name} -->\n{content.rstrip()}\n<!-- bv:end {name} -->"
+    content = content.strip("\n").rstrip()
+    # Tabellen brauchen in Obsidian (und GFM) eine Leerzeile davor/danach,
+    # sonst wird die Kommentarzeile als Absatz gelesen und die Tabelle als Fließtext.
+    pad = "\n" if content.startswith("|") else ""
+    return f"<!-- bv:begin {name} -->\n{pad}{content}\n{pad}<!-- bv:end {name} -->"
 
 
 class Linker:
