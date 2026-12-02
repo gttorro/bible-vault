@@ -1,0 +1,16 @@
+{
+  "HFA": { "name": "Hoffnung für alle", "lang": "de", "tested": true },
+  "LUT": { "name": "Lutherbibel 2017", "lang": "de" },
+  "ELB": { "name": "Elberfelder Bibel", "lang": "de" },
+  "SLT": { "name": "Schlachter 2000", "lang": "de" },
+  "NGÜ": { "name": "Neue Genfer Übersetzung", "lang": "de" },
+  "GNB": { "name": "Gute Nachricht Bibel", "lang": "de" },
+  "EU": { "name": "Einheitsübersetzung 2016", "lang": "de" },
+  "NLB": { "name": "Neues Leben. Die Bibel", "lang": "de" },
+  "NeÜ": { "name": "Neue evangelistische Übersetzung", "lang": "de" },
+  "ZB": { "name": "Zürcher Bibel", "lang": "de" },
+  "ESV": { "name": "English Standard Version", "lang": "en" },
+  "NIV": { "name": "New International Version", "lang": "en" },
+  "KJV": { "name": "King James Version", "lang": "en" },
+  "NLT": { "name": "New Living Translation", "lang": "en" }
+}

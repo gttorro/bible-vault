@@ -1,0 +1,11 @@
+# This repo contains the blueprint, not the result:
+# generated vaults and the download cache never belong here (copyright!).
+vault/
+*.vault/
+.bible-vault/
+
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
