@@ -22,6 +22,15 @@ from pathlib import Path
 BLOCK_RE = re.compile(r"<!-- bv:begin (\S+) -->\n?(.*?)<!-- bv:end \1 -->", re.S)
 
 
+_WIKILINK = re.compile(r"\[\[[^\]]*\]\]")
+
+
+def table(lines: list[str]) -> str:
+    r"""Fügt Tabellenzeilen zusammen und maskiert '|' in Wiki-Links als '\|',
+    damit [[Pfad|Text]] nicht als Spaltentrenner gelesen wird."""
+    return "\n".join(_WIKILINK.sub(lambda m: m.group(0).replace("|", r"\|"), ln) for ln in lines)
+
+
 def block(name: str, content: str) -> str:
     return f"<!-- bv:begin {name} -->\n{content.rstrip()}\n<!-- bv:end {name} -->"
 

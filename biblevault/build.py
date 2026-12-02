@@ -12,7 +12,7 @@ from . import obsidian
 from .books import BY_NR, Book, select_books
 from .entities import Entity, Verse, analyze, load_entities
 from .layout import DATA_DIR, Config, Layout, books_in_cache
-from .mdio import Linker, block, frontmatter, write_managed
+from .mdio import Linker, block, frontmatter, table, write_managed
 from .notes import chapter_note_index, collect_notes, entity_note_index
 from .refs import Ref
 from .source import Source, chapter_url
@@ -279,7 +279,7 @@ class Builder:
             info.append(f"| {L['persons']} | " + ", ".join(self.elink(path, e) for e in persons_top[:12]) + " |")
         return "\n\n".join([
             fm, f"# {b.name(self.tl)}",
-            block("info", "\n".join(info)),
+            block("info", table(info)),
             block("chapters", f"## {L['h_chapters']}\n\n" + "\n".join(rows)),
             f"## {L['h_my_notes']}\n\n",
         ]) + "\n"
@@ -350,7 +350,7 @@ class Builder:
             f"| {L['f_first']} | {self.vlink(path, first.b, first.c, first.v) if first else '–'} |",
             f"| {L['f_books']} | {self.top_books(p) or '–'} |",
         ]
-        out = ["\n".join(prof)]
+        out = [table(prof)]
         if d.get("summary"):
             out.append(f"## {L['h_summary']}\n\n{d['summary']}")
         tree = self.family_tree(p, by_id, rel)
@@ -564,7 +564,7 @@ class Builder:
         title = L["persons"] if kind == "person" else L["terms"]
         text = "\n\n".join([
             frontmatter({L["k_type"]: L["t_index"], L["k_tags"]: [L["tag_root"]]}),
-            f"# {title}", block("index", "\n".join(rows)),
+            f"# {title}", block("index", table(rows)),
         ]) + "\n"
         return path, text
 
