@@ -303,9 +303,16 @@ class Builder:
             lines.append(f"- **{b.name(self.tl)}** ({sum(cs.values())}): {links}")
         return "\n".join(lines)
 
-    def top_books(self, ent: Entity, n=5) -> str:
+    def top_books(self, src: Path, ent: Entity, n=5) -> str:
+        """Häufigste Bücher – verlinkt auf die Buchseite, sofern das Buch gebaut wurde."""
         cnt = Counter(v.b for v in ent.occ)
-        return ", ".join(f"{BY_NR[b].name(self.tl)} ({k})" for b, k in cnt.most_common(n))
+        parts = []
+        for b, k in cnt.most_common(n):
+            book = BY_NR[b]
+            name = book.name(self.tl)
+            label = self.lk.link(src, self.lay.book_file(book), name) if b in self.chapters else md_escape(name)
+            parts.append(f"{label} ({k})")
+        return ", ".join(parts)
 
     def spread(self, items: list, n: int) -> list:
         if len(items) <= n:
@@ -348,7 +355,7 @@ class Builder:
             f"| {L['f_children']} | {links(children)} |",
             f"| {L['f_count']} | {len(p.occ)} ({L['in_chapters'].format(n=len({(v.b, v.c) for v in p.occ}))}) |",
             f"| {L['f_first']} | {self.vlink(path, first.b, first.c, first.v) if first else '–'} |",
-            f"| {L['f_books']} | {self.top_books(p) or '–'} |",
+            f"| {L['f_books']} | {self.top_books(path, p) or '–'} |",
         ]
         out = [table(prof)]
         if d.get("summary"):
@@ -466,7 +473,7 @@ class Builder:
             f"- **{L['f_total']}:** {len(t.occ)} {('Verse' if self.sl == 'de' else 'verses')} "
             f"({L['in_chapters'].format(n=len({(v.b, v.c) for v in t.occ}))}) · "
             f"{L['ot']}: {n_ot} · {L['nt']}: {n_nt}",
-            f"- **{L['f_books']}:** {self.top_books(t) or '–'}",
+            f"- **{L['f_books']}:** {self.top_books(path, t) or '–'}",
             f"- **{'Wortformen' if self.sl == 'de' else 'Word forms'}:** "
             + ", ".join(f"{f} ({n})" for f, n in t.forms.most_common(10)),
         ]
